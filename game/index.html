@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Tactics</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: #1a1a2e; color: #eee; overflow: hidden; }
+    #gameCanvas { display: block; margin: 0 auto; background: #0f0f1a; }
+    #ui {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    #ui > * { pointer-events: auto; }
+    .panel {
+      background: rgba(20, 20, 40, 0.95);
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    #turnInfo { min-width: 180px; text-align: center; }
+    #unitInfo { min-width: 200px; }
+    #controls { text-align: right; }
+    .btn {
+      background: #2a2a4a;
+      border: 1px solid #444;
+      color: #eee;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      margin-left: 6px;
+      transition: background 0.1s;
+    }
+    .btn:hover { background: #3a3a5a; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .unit-stat { display: inline-block; margin: 2px 8px; }
+    .unit-stat .label { color: #888; }
+    .unit-stat .value { color: #0f0; font-weight: bold; }
+    .team-player { color: #4af; }
+    .team-enemy { color: #f44; }
+    #log {
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      background: rgba(10, 10, 20, 0.9);
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-family: monospace;
+      pointer-events: none;
+    }
+    .log-entry { margin: 2px 0; opacity: 0.9; }
+    .log-player { color: #4af; }
+    .log-enemy { color: #f44; }
+    .log-system { color: #aa8; }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      display: none;
+    }
+    #overlay.show { display: flex; }
+    #overlay h1 { font-size: 48px; margin-bottom: 16px; text-shadow: 0 0 20px currentColor; }
+    #overlay.victory h1 { color: #4f4; }
+    #overlay.defeat h1 { color: #f44; }
+    #overlay p { font-size: 18px; margin-bottom: 24px; color: #ccc; }
+    #overlay .btn { font-size: 16px; padding: 12px 32px; }
+    .tile-highlight { position: absolute; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div class="panel" id="turnInfo">Turn: <span id="turnNum">1</span> — <span id="turnTeam" class="team-player">Player</span></div>
+    <div class="panel" id="unitInfo">
+      <span id="unitName">—</span>
+      <span class="unit-stat"><span class="label">HP:</span> <span class="value" id="unitHp">—</span></span>
+      <span class="unit-stat"><span class="label">ATK:</span> <span class="value" id="unitAtk">—</span></span>
+      <span class="unit-stat"><span class="label">MOV:</span> <span class="value" id="unitMov">—</span></span>
+      <span class="unit-stat"><span class="label">RNG:</span> <span class="value" id="unitRng">—</span></span>
+    </div>
+    <div class="panel" id="controls">
+      <button class="btn" id="btnEndTurn">End Turn (Space)</button>
+      <button class="btn" id="btnRestart">Restart (R)</button>
+    </div>
+  </div>
+  <canvas id="gameCanvas" width="960" height="640"></canvas>
+  <div id="log"></div>
+  <div id="overlay">
+    <h1></h1>
+    <p></p>
+    <button class="btn" id="btnPlayAgain">Play Again</button>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
